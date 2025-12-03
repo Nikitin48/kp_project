@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Основной тёплый фон (близко к "white" в UX-концепте) -->
+    <color name="white">#FFF8F0</color>
+
+    <!-- Ошибки / критика (soft red) -->
+    <color name="red">#D94A45</color>
+
+    <!-- Акцент/хайлайт (мёд, тёплый) -->
+    <color name="orange">#E7C77A</color>
+
+    <!-- Терракотовый акцент (мотивашка) -->
+    <color name="deepOrange">#D86A4F</color>
+
+    <!-- Используем moss-green как "blue" в рамках палитры -->
+    <color name="blue">#6A8A72</color>
+
+    <!-- Глубокий лесной — темный вариант primary -->
+    <color name="darkBlue">#335446</color>
+
+    <!-- Primary (брендовый моховой зелёный) -->
+    <color name="primary">#6A8A72</color>
+
+    <!-- Secondary ( softer success/green ) -->
+    <color name="secondary">#5AA882</color>
+
+    <!-- Тёплый нейтральный серый (темнее) -->
+    <color name="greyDark">#8F8A84</color>
+
+    <!-- Светлая поверхность / карточки -->
+    <color name="greyLight">#F0E7DF</color>
+
+    <!-- Очень светлый — суперфон -->
+    <color name="greySuperlight">#FFF8F0</color>
+
+    <!-- Основной тёмный текст (мягче чёрного) -->
+    <color name="greyPrimary">#2A2A26</color>
+
+    <!-- Вторичный нейтральный фон / поверхности -->
+    <color name="greySecondary">#F0E7DF</color>
+
+    <!-- Акцент (терракота использована как "purple" в новой палитре) -->
+    <color name="purple">#D86A4F</color>
+
+    <!-- Темный вариант акцента / контрастный цвет -->
+    <color name="darkPurple">#335446</color>
+
+    <!-- Светлый фон/пастель (используем поверхность) -->
+    <color name="lightPink">#F0E7DF</color>
+
+    <!-- Светлый зелёный — использован нейтральный тон поверхности (можно заменить при желании) -->
+    <color name="lightGreen">#F0E7DF</color>
+
+    <!-- Светлый желтый / подсветка срока годности -->
+    <color name="lightYellow">#E7C77A</color>
+
+    <!-- Светлый пастельный (используем поверхность) -->
+    <color name="lightPurple">#F0E7DF</color>
+
+    <!-- Основной текст приложения -->
+    <color name="textPrimary">#2A2A26</color>
+</resources>

@@ -1,0 +1,248 @@
+# 🏀 Basketball League Management System
+
+REST API для управления баскетбольными соревнованиями на Django REST Framework с PostgreSQL.
+
+## 🔐 Новое: Система аутентификации и ролей!
+
+✅ **Установлено и работает!**
+
+Добавлена полная система управления пользователями с 4 ролями:
+- **Администратор** - полный доступ ко всем функциям
+- **Тренер** - управление своей командой и заявками
+- **Игрок** - просмотр своей статистики
+- **Судья** - управление статистикой игр
+
+**Для входа:**
+- Username: `admin`
+- Password: `admin123`
+
+См. [QUICKSTART.md](QUICKSTART.md) для быстрого старта или [AUTHENTICATION_GUIDE.md](AUTHENTICATION_GUIDE.md) для деталей.
+
+## 🚀 Быстрый старт
+
+### Запуск сервера:
+```bash
+# Активация виртуального окружения
+source venv/bin/activate
+
+# Запуск сервера Django
+python manage.py runserver
+```
+
+### Доступ к API:
+- API: http://localhost:8000/api/
+- Админ-панель: http://localhost:8000/admin/
+- Документация API: См. `API_FRONTEND_DOCUMENTATION.md`
+
+---
+
+## ✨ Новые возможности
+
+### Интеграция с PostgreSQL триггерами и процедурами
+
+Система использует триггеры и хранимые процедуры PostgreSQL для:
+
+1. **Автоматическое создание статистики** при создании игры
+2. **Ограничение количества игроков** в команде (макс. 8)
+3. **Назначение судей** с валидацией и проверками
+
+#### 📚 Документация:
+- **DOCUMENTATION_INDEX.md** - 📑 **ИНДЕКС ВСЕЙ ДОКУМЕНТАЦИИ** (начните здесь!)
+- **STATISTICS_FRONTEND_GUIDE.md** - 📊 Полная документация по статистике для фронтенда
+- **STATISTICS_QUICK_REFERENCE.md** - ⚡ Быстрая справка по API статистики
+- **STATISTICS_MODEL_FIX.md** - 🔧 Исправление модели Statistics (08.10.2025)
+- **DATABASE_TRIGGERS.md** - полная документация по триггерам
+- **SETUP_TRIGGERS.md** - инструкция по установке
+- **TRIGGER_INTEGRATION.md** - интеграция с Django
+- **CHANGES_SUMMARY.md** - сводка всех изменений
+- **APPLICATION_QUICK_GUIDE.md** - краткое руководство по заявкам
+
+#### 🔧 SQL скрипт:
+```bash
+psql -U postgres -d postgres -f triggers_and_procedures.sql
+```
+
+---
+
+## 📦 Основные компоненты
+
+### Модели:
+- Team - Команды
+- Player - Игроки
+- Coach - Тренеры
+- Competition - Соревнования
+- Stage - Этапы соревнований
+- Game - Игры
+- Judge - Судьи
+- Judging - Судейство игр
+- Statistics - Статистика игроков
+- Application - Заявки на соревнования
+
+### API Endpoints:
+
+**Аутентификация:**
+- `/api/auth/register/` - 🆕 Регистрация пользователя
+- `/api/auth/login/` - 🆕 Вход в систему
+- `/api/auth/logout/` - 🆕 Выход
+- `/api/auth/profile/` - 🆕 Получить профиль
+- `/api/auth/token/refresh/` - 🆕 Обновить токен
+
+**Основные ресурсы:**
+- `/api/teams/` - Управление командами
+- `/api/players/` - Управление игроками
+- `/api/coaches/` - Управление тренерами
+- `/api/competitions/` - Соревнования
+- `/api/games/` - Игры
+- `/api/judges/` - Судьи
+- `/api/judging/assign_judge/` - Назначение судьи через процедуру
+- `/api/statistics/` - Статистика
+- `/api/applications/` - Заявки
+
+---
+
+## 🛠️ Технологии
+
+- Python 3.9
+- Django 4.2.24
+- Django REST Framework 3.16.1
+- Django REST Framework SimpleJWT 5.3.0 - 🆕 JWT аутентификация
+- Django CORS Headers 4.3.0 - 🆕 CORS для фронтенда
+- PostgreSQL
+- psycopg2-binary 2.9.9
+
+---
+
+## 📖 Примеры использования
+
+### Регистрация пользователя:
+```bash
+curl -X POST http://localhost:8000/api/auth/register/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "coach123",
+    "email": "coach@example.com",
+    "password": "securepass123",
+    "password_confirm": "securepass123",
+    "first_name": "Иван",
+    "last_name": "Иванов",
+    "role": "coach"
+  }'
+```
+
+### Вход в систему:
+```bash
+curl -X POST http://localhost:8000/api/auth/login/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "coach123",
+    "password": "securepass123"
+  }'
+```
+
+### Создание игры (автоматически создается статистика):
+```bash
+curl -X POST http://localhost:8000/api/games/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "team_one": 1,
+    "team_two": 2,
+    "stage": 1,
+    "game_date_time_event": "2025-10-15",
+    "game_place_event": "Москва",
+    "game_status": false
+  }'
+```
+
+### Назначение судьи через процедуру:
+```bash
+curl -X POST http://localhost:8000/api/judging/assign_judge/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "game_id": 1,
+    "judge_id": 1
+  }'
+```
+
+### Добавление игрока (с проверкой лимита 8 игроков):
+```bash
+curl -X POST http://localhost:8000/api/players/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "team": 1,
+    "player_full_name": "Иван Иванов",
+    "player_age": 25,
+    ...
+  }'
+```
+
+---
+
+## 📝 Документация
+
+### ⭐ НАЧНИТЕ ЗДЕСЬ:
+- **[START_HERE.md](START_HERE.md)** - 👋 **НАЧНИТЕ ОТСЮДА** (2 минуты)
+- **[FINAL_SUMMARY.md](FINAL_SUMMARY.md)** - 🎉 **ИТОГОВАЯ СВОДКА** (обзор проекта)
+- **[QUICKSTART.md](QUICKSTART.md)** - 🚀 Быстрый старт (5 мин)
+- **[DOCUMENTATION_INDEX_FULL.md](DOCUMENTATION_INDEX_FULL.md)** - 📚 Полный индекс (18 файлов, 340 KB)
+- **[DOCUMENTATION_MAP.md](DOCUMENTATION_MAP.md)** - 🗺️ Визуальная карта
+- **[ALL_DOCUMENTATION_FILES.md](ALL_DOCUMENTATION_FILES.md)** - 📋 Список всех файлов
+
+### 📘 Основная документация:
+- **[COMPLETE_SYSTEM_DOCUMENTATION.md](COMPLETE_SYSTEM_DOCUMENTATION.md)** - 📖 **ПОЛНАЯ СИСТЕМА** (главный справочник)
+- **[QUICK_REFERENCE.md](QUICK_REFERENCE.md)** - ⚡ Шпаргалка для быстрого поиска
+
+### 🔐 Аутентификация и роли:
+- **[AUTHENTICATION_GUIDE.md](AUTHENTICATION_GUIDE.md)** - 🔐 Полное руководство по auth
+- **[AUTHENTICATION_SETUP.md](AUTHENTICATION_SETUP.md)** - ⚙️ Инструкция по установке
+- **[AUTHENTICATION_SUMMARY.md](AUTHENTICATION_SUMMARY.md)** - 📝 Краткое резюме
+
+### 🎨 Для фронтенд-разработчиков:
+- **[API_FRONTEND_DOCUMENTATION.md](API_FRONTEND_DOCUMENTATION.md)** - 📚 Справочник API (79 endpoints)
+- **[FRONTEND_IMPLEMENTATION_GUIDE.md](FRONTEND_IMPLEMENTATION_GUIDE.md)** - 🎨 Примеры UI для всех ролей
+- **[FRONTEND_CHECKLIST.md](FRONTEND_CHECKLIST.md)** - ✅ Чек-лист задач
+
+### 📊 Статус и отчеты:
+- **[INSTALLATION_SUCCESS.md](INSTALLATION_SUCCESS.md)** - ✅ Статус установки
+- **[WORK_SUMMARY_2025_10_12.md](WORK_SUMMARY_2025_10_12.md)** - 📊 Отчет о работе
+- **[FINAL_SUMMARY.md](FINAL_SUMMARY.md)** - 🎉 Итоговая сводка всего проекта
+
+### 🤖 Для AI ассистентов:
+- **[READ_ME_FIRST_AI.md](READ_ME_FIRST_AI.md)** - ⭐ **ПРОЧИТАЙ ПЕРВЫМ!** (2 минуты)
+- **[AI_ASSISTANT_BRIEFING.md](AI_ASSISTANT_BRIEFING.md)** - 🤖 Детальная справка для помощи
+
+### 🗄️ База данных:
+- **[triggers_and_procedures.sql](triggers_and_procedures.sql)** - SQL скрипты
+- **[requirements.txt](requirements.txt)** - Python зависимости
+
+---
+
+## 📊 Статистика проекта
+
+### Backend:
+- ✅ **11 моделей данных** (включая User)
+- ✅ **79 API endpoints** (72 CRUD + 7 auth)
+- ✅ **12 классов permissions**
+- ✅ **2 триггера БД** (автостатистика, лимит игроков)
+- ✅ **1 процедура БД** (назначение судей)
+- ✅ **4 роли пользователей** с детальными правами
+
+### База данных:
+- ✅ **80 записей статистики** для соревнования "ЦФО Баскетбол"
+- ✅ **4 игры** с полной статистикой
+- ✅ **5 команд** с составами
+- ✅ **75 игроков** в системе
+- ✅ **Триггеры и процедуры** установлены
+
+### Документация:
+- ✅ **18 файлов документации** (~340 KB)
+- ✅ **50+ примеров кода** (JavaScript, TypeScript, React, SQL)
+- ✅ **20+ React компонентов** готовых к использованию
+- ✅ **15+ TypeScript интерфейсов**
+- ✅ **3 документа для AI** (READ_ME_FIRST_AI.md + 2 детальных)
+- ✅ **100% покрытие** всех аспектов системы
+- ✅ **Визуальная карта** навигации по документации
+
+## 📧 Контакты
+
+Проект: Backend Курс  
+Дата обновления: 2025-10-12
